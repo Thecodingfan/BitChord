@@ -82,13 +82,20 @@ fun libraryLinks(): List<LibraryLink> {
             stringResource(R.string.smb_subtitle),
             com.music.bitchord.data.smb.SmbConfig.BROWSE_ID,
         ).takeIf { smbHost.isNotBlank() && smbShare.isNotBlank() },
-        // Only while signed in to Spotify in Settings → Accounts; it opens that
-        // account's playlists rather than a browse page.
+        // Keep the entry visible while signed out too, so the Spotify library
+        // and its private Liked Songs collection are discoverable. The screen
+        // prompts for sign-in before loading the account's playlists.
         link(
             stringResource(R.string.spotify),
-            stringResource(R.string.spotify_library_subtitle),
+            stringResource(
+                if (spotifyConnected.isNotBlank()) {
+                    R.string.spotify_library_subtitle
+                } else {
+                    R.string.spotify_connect_subtitle
+                },
+            ),
             SPOTIFY_BROWSE_ID,
-        ).takeIf { spotifyConnected.isNotBlank() }?.copy(logo = Res.drawable.spotify_logo),
+        ).copy(logo = Res.drawable.spotify_logo),
     )
 }
 
